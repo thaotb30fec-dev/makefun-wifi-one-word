@@ -25,6 +25,8 @@ def main():
         raise SystemExit("entry must be exactly one word, no spaces")
     if any(ch.isspace() for ch in WORD):
         raise SystemExit("entry word must not contain whitespace")
+    if not WORD.isalpha():
+        raise SystemExit("entry word must be letters only, no digits or symbols")
     out_dir = os.environ.get(
         "MAKEFUN_OUTPUT_DIR", os.environ.get("OUTPUT_DIR", "/output")
     )
